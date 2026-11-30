@@ -10,6 +10,12 @@ CLAIWA = "Conscious Learning Artificial Intelligence with Awareness"
 HAIWCA = "Humanlike Artificial Intelligence with Chatting Ability"
 AHMIT = "Artificial Human Mind in Terminal"
 
+def type_print(text, delay=0.05):
+    for char in text:
+        print(char, end="", flush=True)
+        wait(delay)
+    print()  # Moves to the next line after finishing
+
 def line():
    print("-" * 35)
 

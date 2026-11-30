@@ -2,6 +2,12 @@ from time import sleep as wait
 import random
 from random import randint, uniform
 
+def type_print(text, delay=0.05):
+    for char in text:
+        print(char, end="", flush=True)
+        wait(delay)
+    print()  # Moves to the next line after finishing
+
 def run():
     status = "OK            "
     miss = "MISSING         "
