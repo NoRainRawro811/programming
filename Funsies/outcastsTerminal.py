@@ -2,7 +2,7 @@ from time import sleep as wait
 import random
 import time
 from random import randint, uniform
-from Funsies.aiTest import run
+from aiTest import run
 
 ALS = "Active Learning Superintelligence"
 DAFFIE = "Desktop Assistant for Frugal Intel-based Efforts"
@@ -10,11 +10,14 @@ CLAIWA = "Conscious Learning Artificial Intelligence with Awareness"
 HAIWCA = "Humanlike Artificial Intelligence with Chatting Ability"
 AHMIT = "Artificial Human Mind in Terminal"
 
-def type_print(text, delay=0.05):
+def type_print(text, delay=0.02):
     for char in text:
         print(char, end="", flush=True)
         wait(delay)
-    print()  # Moves to the next line after finishing
+    print(end="", flush=True) 
+
+def cutline():
+   print("                                                     ")
 
 def line():
    print("-" * 35)
@@ -51,7 +54,7 @@ def hold(sys,ver):
 def boot():
    pass
 
-def ALS():
+def als():
    pass
 def DAfFIE():
    pass
@@ -82,6 +85,8 @@ def waiting():
 
 def bootahmit():
    ver = "BOOT"
+   print("Establishing connections to AHMiT server via API")
+   load()
    for times in range(randint(1,3)):
       for dots in ["   ", ".  ", ".. ", "..."]:
          print(f"\r[{ver}] Booting {AHMIT} with base-level access  {dots}", end="", flush=True)
@@ -114,7 +119,7 @@ def main():
          help()
          continue
       elif ai == "als":
-         ALS()
+         als()
          break
       elif ai == "daffie":
          DAfFIE()

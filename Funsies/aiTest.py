@@ -1,6 +1,7 @@
 from time import sleep as wait
 import random
 from random import randint, uniform
+from functioning.functionsToCall import type_print, cutline
 
 def type_print(text, delay=0.05):
     for char in text:
@@ -34,7 +35,7 @@ def run():
         ver = "BOOT"
         for times in range(randint(1, 3)):
                 for dots in ["   ", ".  ", ".. ", "..."]:
-                    print(f"\r[{ver}] {sys}     {dots}", end="", flush=True)
+                    print(f"\r[{ver}] {sys}    {dots}", end="", flush=True)
                     waiting()
         print(f"\r[{ver}] core_cognition.sys    {status}")
 
@@ -43,9 +44,9 @@ def run():
         ver = "BOOT"
         for times in range(randint(1, 3)):
             for dots in ["   ", ".  ", ".. ", "..."]:
-                print(f"\r[{ver}] {sys}         {dots}", end="", flush=True)
+                print(f"\r[{ver}] {sys}     {dots}", end="", flush=True)
                 waiting()
-        print(f"\r[{ver}] emotion_engine.sys    {status}")
+        print(f"\r[{ver}] emotion_engine.sys     {status}")
 
     def good():
         corecog()
@@ -56,7 +57,7 @@ def run():
         ver = "BOOT"
         for times in range(randint(1, 3)):
             for dots in ["   ", ".  ", ".. ", "..."]:
-                print(f"\r[{ver}] {sys}         {dots}", end="", flush=True)
+                print(f"\r[{ver}] {sys}       {dots}", end="", flush=True)
                 waiting()
         print(f"\r[{ver}] sensory_bus.drv       {miss}")
 
@@ -65,20 +66,20 @@ def run():
         ver = "BOOT"
         for times in range(randint(1, 3)):
             for dots in ["   ", ".  ", ".. ", "..."]:
-                print(f"\r[{ver}] {sys}         {dots}", end="", flush=True)
+                print(f"\r[{ver}] {sys}           {dots}", end="", flush=True)
                 waiting()
         print(f"\r[{ver}] purpose.cfg           {nFound}")
 
     def bind():
         sys = "bind(/dev/eyes)"
         ver = "SENSE"
-        print(f"\r[{ver}] {sys}                 {device}")
+        print(f"\r[{ver}] bind(/dev/eyes)       {device}")
         wait(1)
         sys = "bind(/dev/hands)"
-        print(f"\r[{ver}] {sys}                 {device}")
+        print(f"\r[{ver}] bind(/dev/hands)      {device}")
         wait(1)
         sys = "bind(/dev/skin)"
-        print(f"[{ver}] {sys}                   {device}")
+        print(f"[{ver}] bind(/dev/skin)       {device}")
         wait(1)
 
     def hard():
