@@ -2,6 +2,7 @@ from time import sleep as wait
 import random
 import time
 from random import randint, uniform
+from Funsies.aiTest import run
 
 ALS = "Active Learning Superintelligence"
 DAFFIE = "Desktop Assistant for Frugal Intel-based Efforts"
@@ -53,13 +54,38 @@ def CLAIwA():
 def HAIwCA():
    pass
 
+status = "OK            "
+miss = "MISSING         "
+nFound = "NOT FOUND     "
+device = "NO SUCH DEVICE"
+und = "UNDEFINED        "
+perm = "PERMITTED       "
+den = "DENIED           "
+asden = "ACCESS DENIED  "
+nrec = "NOT RECOGNIZED  "
+def waiting():
+   wait(uniform(0.05, 0.6))
+
+#def hold(sys, ver):
+#   for times in range(randint(1, 3)):
+#      for dots in ["   ", ".  ", ".. ", "..."]:
+#            print(f"\r[{ver}] {sys}     {dots}", end="", flush=True)
+#            waiting()
+
+
 
 def bootahmit():
-   print(f"[START] Booting {AHMIT} with base-level access")
+   ver = "BOOT"
+   for times in range(randint(1,3)):
+      for dots in ["   ", ".  ", ".. ", "..."]:
+         print(f"\r[{ver}] Booting {AHMIT} with base-level access  {dots}", end="", flush=True)
+         waiting()
+   print(f"\r[{ver}] Booting {AHMIT} with base-level access        {status}\n")
+   run()
 
 def AHMiT():
    while True:
-      choice = input(f"Are you sure you would like to boot {AHMIT}? (y/n): ").strip().lower()
+      choice = input(f"\nAre you sure you would like to boot {AHMIT}? (y/n): ").strip().lower()
       if choice == "y":
          bootahmit()
          break
@@ -80,7 +106,7 @@ def main():
          break
       elif ai == "h":
          help()
-         break
+         continue
       elif ai == "als":
          ALS()
          break
