@@ -7,7 +7,13 @@ def type_print(text, delay=(0.02)):
         print(char, end="", flush=True)
         time.sleep(delay)
     print(end="", flush=True) 
-
+#Alt:
+def human_type_print(text, delay=None):
+    for char in text:
+        print(char, end="", flush=True)
+        current_delay = delay if delay is not None else random.uniform(0.01, 0.1)
+        time.sleep(current_delay)
+    print(end="", flush=True) 
 
 def error():
     print("If you're reading this, one of us messed something up.")

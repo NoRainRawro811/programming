@@ -1,10 +1,12 @@
-from time import sleep as wait
+import time
+import random
 
-def type_print(text, delay=0.02):
+def type_print(text, delay=None):
     for char in text:
         print(char, end="", flush=True)
-        wait(delay)
-    print()  # Moves to the next line after finishing
+        current_delay = delay if delay is not None else random.uniform(0.01, 0.1)
+        time.sleep(current_delay)
+    print(end="", flush=True) 
 
-type_print("This needs to be tested right fucking now.")
+type_print("This needs to be tested right friggin now.\n")
 type_print("Please work, I don't understand.")

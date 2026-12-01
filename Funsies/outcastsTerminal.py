@@ -5,6 +5,7 @@ from random import randint, uniform
 from fakeAiStuff.aiTest import run
 
 def hack():
+   print("")
    ver = "NET"
    sys = "Establishing connection"
    for times in range(randint(1, 3)):
@@ -12,7 +13,7 @@ def hack():
          print(f"\r[{ver}] {sys}{dots}", end="", flush=True)
          waiting()
    wait(1)
-   print(f"[{ver}] Remote host identified.")
+   print(f"\n[{ver}] Remote host identified.")
    wait(1.5)
    print(f"[{ver}] Handshake accepted.")
    wait(1)
@@ -51,7 +52,7 @@ CLAIWA = "Conscious Learning Artificial Intelligence with Awareness"
 HAIWCA = "Humanlike Artificial Intelligence with Chatting Ability"
 AHMIT = "Artificial Human Mind in Terminal"
 
-def type_print(text, delay=0.02):
+def type_print(text, delay=0.005):
     for char in text:
         print(char, end="", flush=True)
         wait(delay)
@@ -134,7 +135,7 @@ def bootahmit():
       for dots in ["   ", ".  ", ".. ", "..."]:
          print(f"\r[{ver}] Booting {AHMIT} with base-level access  {dots}", end="", flush=True)
          waiting()
-   print(f"\r[{ver}] Booting {AHMIT} with base-level access        {status}\n")
+   print(f"\r[{ver}] Booting {AHMIT} with base-level access  {status}\n")
    run()
 
 def AHMiT():
@@ -150,6 +151,7 @@ def AHMiT():
 
 def main():
    hack()
+   print("")
    boxlinet()
    print("┃", " ", "OUTCASTS CO. DEVELOPMENT NODE", "    " + "┃") 
    print("┃" + " " * 37 + "┃")
