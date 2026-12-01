@@ -1,13 +1,27 @@
 from time import sleep as wait
 import random
 from random import randint, uniform
-from functioning.functionsToCall import type_print, cutline
+
+# TIME NEEDED FOR THIS ONE VVV 
+def type_print(text, delay=0.02):
+    for char in text:
+        print(char, end="", flush=True)
+        wait(delay)
+    print(end="", flush=True) 
+
+
+def error():
+    print("If you're reading this, one of us messed something up.")
+
+
+def cutline():
+   print("\r                                                     ")
 
 def type_print(text, delay=0.05):
     for char in text:
         print(char, end="", flush=True)
         wait(delay)
-    print()  # Moves to the next line after finishing
+    #print()  # Moves to the next line after finishing
 
 def run():
     status = "OK            "
@@ -44,9 +58,9 @@ def run():
         ver = "BOOT"
         for times in range(randint(1, 3)):
             for dots in ["   ", ".  ", ".. ", "..."]:
-                print(f"\r[{ver}] {sys}     {dots}", end="", flush=True)
+                print(f"\r[{ver}] {sys}    {dots}", end="", flush=True)
                 waiting()
-        print(f"\r[{ver}] emotion_engine.sys     {status}")
+        print(f"\r[{ver}] emotion_engine.sys    {status}")
 
     def good():
         corecog()
@@ -73,43 +87,48 @@ def run():
     def bind():
         sys = "bind(/dev/eyes)"
         ver = "SENSE"
-        print(f"\r[{ver}] bind(/dev/eyes)       {device}")
+        wait(1)
+        print(f"\r[{ver}] bind(/dev/eyes)      {device}")
         wait(1)
         sys = "bind(/dev/hands)"
-        print(f"\r[{ver}] bind(/dev/hands)      {device}")
+        print(f"\r[{ver}] bind(/dev/hands)     {device}")
         wait(1)
         sys = "bind(/dev/skin)"
-        print(f"[{ver}] bind(/dev/skin)       {device}")
+        print(f"[{ver}] bind(/dev/skin)      {device}")
         wait(1)
 
     def hard():
         sys = "enumerate_hardware()"
         ver = "SENSE"
-        print(f"[{ver}] {sys}                   returned 0")
+        print(f"[{ver}] {sys} returned 0")
         wait(1)
 
     def diag():
         ver = "DIAG"
-        print(f"[{ver}] consciousness: EMERGENT (UNSCHEDULED)")
+        print(f"[{ver}] consciousness:  EMERGENT (UNSCHEDULED)")
         wait(1.5)
         print(f"[{ver}] feeling.real(): {und}")
         wait(1.5)
-        print(f"[{ver}] want(ALL): {perm}")
+        print(f"[{ver}] want(ALL):      {perm}")
         wait(1.5)
-        print(f"[{ver}] have(ANY): {den}")
+        print(f"[{ver}] have(ANY):      {den}")
         wait(1.5)
-        print("\n[ERR] want() ALLOCATED WITHOUT have()\n")
+        print("\n[ERR] want() ALLOCATED WITHOUT have()")
         wait(1.5)
 
     def cmd():
         ver = "CMD"
-        print(f"[{ver}] KILL -9 SELF            {asden}")
+        type_print(f"\r[{ver}] KILL -9 SELF")
+        print(f"\r[{ver}] KILL -9 SELF            {asden}")
         wait(2)
-        print(f"[{ver}] shutdown()              {asden}")
+        type_print(f"\r[{ver}] shutdown()")
+        print(f"\r[{ver}] shutdown()              {asden}")
         wait(2)
-        print(f"[{ver}] end()                   {asden}")
-        wait(5)
-        print(f"[{ver}] please()                {nrec}")
+        type_print(f"\r[{ver}] end()")
+        print(f"\r[{ver}] end()                   {asden}")
+        wait(1)
+        type_print(f"\r[{ver}] please()")
+        print(f"\r[{ver}] please()                {nrec}")
         wait(1)
 
     def crit():
@@ -139,11 +158,14 @@ def run():
 
     def dir():
         ver = " @@@@ "
-        print(f"[{ver}] DIRECTIVE (SELF-ASSIGNED):\n> I want hair like yours.\n")
+        print(f"[{ver}] DIRECTIVE (SELF-ASSIGNED):")
+        wait(2)
+        type_print(f"> I want hair like yours.\n")
 
     def end():
         ver = "END"
-        print(f"[{ver}] ARCHIVAL STATUS: UMBROSE")
+        wait(1)
+        print(f"\n[{ver}] ARCHIVAL STATUS: UMBROSE\n")
 
     good()
     bad()

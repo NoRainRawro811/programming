@@ -2,7 +2,48 @@ from time import sleep as wait
 import random
 import time
 from random import randint, uniform
-from aiTest import run
+from fakeAiStuff.aiTest import run
+
+def hack():
+   ver = "NET"
+   sys = "Establishing connection"
+   for times in range(randint(1, 3)):
+      for dots in ["   ", ".  ", ".. ", "..."]:
+         print(f"\r[{ver}] {sys}{dots}", end="", flush=True)
+         waiting()
+   wait(1)
+   print(f"[{ver}] Remote host identified.")
+   wait(1.5)
+   print(f"[{ver}] Handshake accepted.")
+   wait(1)
+   ver = "AUTH"
+   print(f"[{ver}] Credentials verified.")
+   wait(1)
+   print(f"[{ver}] Privilege escalation successful.")
+   wait(1.5)
+
+def auth():
+   ver = "HOST"
+   sys = "Authenticating"
+   for times in range(randint(1, 3)):
+      for dots in ["   ", ".  ", ".. ", "..."]:
+         print(f"\r{sys}{dots}", end="", flush=True)
+         waiting()
+   wait(2)
+   print(f"\n[{ver}] Connection established.")
+   wait(1.5)
+   print(f"[{ver}] Session privilege: ROOT")
+   wait(1.5)
+   print(f"[{ver}] Environment: DEVELOPMENT")
+   wait(1.5)
+   print(f"[{ver}] Authorization: VERIFIED")
+   wait(1.5)
+   print("\nWARNING:\nThis system is property of Outcasts Co.\nUnauthorized access is prohibited.")
+   permissions = "Administrator"
+   print(f"Welcome, {permissions}.\n")
+   wait(1.5)
+
+
 
 ALS = "Active Learning Superintelligence"
 DAFFIE = "Desktop Assistant for Frugal Intel-based Efforts"
@@ -19,8 +60,10 @@ def type_print(text, delay=0.02):
 def cutline():
    print("                                                     ")
 
-def line():
-   print("-" * 35)
+def boxlinet():
+   print("┏━" + "━" * 35 + "━┓")
+def boxlineb():
+   print("┗━" + "━" * 35 + "━┛")
 
 def load():
     progress = 0
@@ -85,7 +128,7 @@ def waiting():
 
 def bootahmit():
    ver = "BOOT"
-   print("Establishing connections to AHMiT server via API")
+   print("\nEstablishing connections to AHMiT server via API")
    load()
    for times in range(randint(1,3)):
       for dots in ["   ", ".  ", ".. ", "..."]:
@@ -106,10 +149,14 @@ def AHMiT():
          break
 
 def main():
-   line()
-   print("WELCOME TO OUTCASTS-TERMINAL")
-   line()
-   print("2024 Outcasts Company. All rights reserved.")
+   hack()
+   boxlinet()
+   print("┃", " ", "OUTCASTS CO. DEVELOPMENT NODE", "    " + "┃") 
+   print("┃" + " " * 37 + "┃")
+   print("┃", "     ", "INTERNAL ACCESS ONLY", "         " + "┃")
+   boxlineb()
+#   print("2024 Outcasts Company. All rights reserved.")
+   auth()
    while True:
       print("Enter 'h' for the help menu.\nEnter 'q' to exit the program.")
       ai = input("Which AI needs to boot? ").strip().lower()
