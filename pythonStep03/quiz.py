@@ -51,3 +51,4 @@ def main():
         else:
             print("Please type 1 for Problem 1, 2 for Problem 2, or 3 for Problem 3.")
             continue
+main()
