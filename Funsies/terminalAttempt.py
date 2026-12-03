@@ -12,11 +12,9 @@ print("\033[H\033[J", end="")
 COMPANY_NAME = "Outcasts Corporation"
 
 def help():
-    pass
-
+    print("\nThis is help text.\n")
 def clear():
     print("\033[H\033[J", end="")
-
 
 
 commands = {
@@ -24,7 +22,7 @@ commands = {
     "clear": clear
 }
 
-print(f"\nComputer {system()} [Version {version()}]")
+print(f"Computer {system()} [Version {version()}]")
 print(f"(c){COMPANY_NAME}. All rights reserved.\n")
 
 while True:
@@ -32,5 +30,7 @@ while True:
 
     if command in commands:
         commands[command]()
+    elif command == "exit":
+        break
 
 

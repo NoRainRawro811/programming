@@ -141,15 +141,42 @@ def task11():
     # Name: Aurora Tackett
     # Date: 12/2/26
     # Program: problems04.py
-    # Description: 
-    pass
+    # Description: rating thingamajig
+    rating = int(input("Rate the python file (1-10): "))
+    while rating < 1 or rating > 10:
+        print("Please enter a whole number at or between 1 and 10.")
+        rating = int(input("Rate the python file (1-10): "))
+    print(f"Your rating: {rating}")
+
 
 def task12():
     # Name: Aurora Tackett
     # Date: 12/2/26
     # Program: problems04.py
-    # Description: 
-    pass
+    # Description: star bar
+    name = input("Player name: ")
+    points = int(input("Points scored: "))
+    bar = ""
+    for count in  range(points):
+        bar = bar + "*"
+    print(f"{name}: {bar}")
+
+
+def task13():
+    # Name: Aurora Tackett
+    # Date: 12/2/26
+    # Program: problems04.py
+    # Description: count but different
+    number = int(input("Enter a number (0 to stop): "))
+    total = 0
+    count = 0
+    while number != 0:
+        total = total + number
+        count = count + 1
+        number = int(input("Enter a number (0 to stop): "))
+    type_print(f"You entered {count} numbers.")
+    type_print(f"The sum is {total}")
+
 
 
 def main():
@@ -167,6 +194,7 @@ def main():
         print("10. Problem 10")
         print("11. Problem 11")
         print("12. Problem 12")
+        print("13. Problem 13")
         print("Enter \"q\" to quit.")
         choice = input("Please type only the number: ")
         if choice == "1":
@@ -215,6 +243,10 @@ def main():
             continue
         elif choice == "12":
             task12()
+            input("\nPress 'Enter' to continue to menu.")
+            continue
+        elif choice == "13":
+            task13()
             input("\nPress 'Enter' to continue to menu.")
             continue
         elif choice.lower() == "q":
