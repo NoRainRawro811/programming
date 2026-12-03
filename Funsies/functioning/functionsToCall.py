@@ -46,9 +46,13 @@ def line():
 def boxlinet():
    print("┏", "━" * 35, "┓")
 def boxlineb():
-   print("┗""━" * 35, "┛")
+   print("┗", "━" * 35, "┛")
 
 # Needs TIME and RANDOM VVV
 def waiting():
    time.sleep(random.uniform(0.05, 0.6))
+
+
+def clear():
+    print("\033[H\033[J", end="")
 

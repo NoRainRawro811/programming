@@ -17,6 +17,7 @@ def hack():
    wait(1.5)
    print(f"[{ver}] Handshake accepted.")
    wait(1)
+   
    ver = "AUTH"
    print(f"[{ver}] Credentials verified.")
    wait(1)
