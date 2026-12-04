@@ -40,6 +40,13 @@ def load():
        time.sleep(random.uniform(0.05, 0.6))
     print("\nLoading: Done!")
 
+def dotting(a,b):
+   for times in range(random.randint(a,b)):
+       for dots in ["   ", ".  ", ".. ", "..."]:
+           print(f"\r{ver} {sys}{dots}", end="", flush=True) # type: ignore
+   print(f"\r{ver} {sys}...Done!", end="", flush=True) # type: ignore
+
+
 def line():
    print("-" * 35)
 

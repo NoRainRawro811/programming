@@ -6,7 +6,29 @@ from fakeAiStuff.aiTest import run
 
 def hack():
    print("")
-   ver = "NET"
+   ver = "CONN"
+   sys = "Connecting to ZTNA" #Zero Trust Network Access
+   
+   for times in range(randint(4,8)):
+      for lines in ["|", "/", "-", "\\"]:
+         print(f"\r[{ver}] {sys}{lines}", end="", flush=True)
+         waiting()
+   print(f"\r[ERR] Couldn't connect to ZTNA            ", end="", flush=True)
+   print("")
+   for times in range(randint(1,3)):
+      for dots in ["   ", ".  ", ".. ", "..."]:
+         print(f"\r[AUTO-SOLVE] Reconnecting with credentials{dots}", end="", flush=True)
+         waiting()
+   print(f"\r[AUTO-SOLVE] Reconnecting with credentials...Done!")
+
+   for times in range(randint(1,3)):
+      for dots in ["   ", ".  ", ".. ", "..."]:
+         print(f"\r[NET] Verifying password{dots}", end="", flush=True)
+         waiting()
+   print(f"\r[NET] Verifying password...Done!", end="", flush=True)
+
+   print("\n")
+   ver = "ZTNA"
    sys = "Establishing connection"
    for times in range(randint(1, 3)):
       for dots in ["   ", ".  ", ".. ", "..."]:
@@ -14,15 +36,15 @@ def hack():
          waiting()
    wait(1)
    print(f"\n[{ver}] Remote host identified.")
-   wait(1.5)
+   wait(0.05)
    print(f"[{ver}] Handshake accepted.")
-   wait(1)
+   wait(0.05)
    
    ver = "AUTH"
    print(f"[{ver}] Credentials verified.")
-   wait(1)
+   wait(0.1)
    print(f"[{ver}] Privilege escalation successful.")
-   wait(1.5)
+   wait(0.01)
 
 def auth():
    ver = "HOST"
@@ -31,18 +53,19 @@ def auth():
       for dots in ["   ", ".  ", ".. ", "..."]:
          print(f"\r{sys}{dots}", end="", flush=True)
          waiting()
-   wait(2)
+   print(f"\r{sys}...Done!", end="", flush=True)
+   wait(0.01)
    print(f"\n[{ver}] Connection established.")
-   wait(1.5)
+   wait(0.01)
    print(f"[{ver}] Session privilege: ROOT")
-   wait(1.5)
+   wait(0.01)
    print(f"[{ver}] Environment: DEVELOPMENT")
-   wait(1.5)
+   wait(0.01)
    print(f"[{ver}] Authorization: VERIFIED")
-   wait(1.5)
+   wait(0.01)
    print("\nWARNING:\nThis system is property of Outcasts Co.\nUnauthorized access is prohibited.")
    permissions = "Administrator"
-   print(f"Welcome, {permissions}.\n")
+   type_print(f"Welcome, {permissions}.\n\n")
    wait(1.5)
 
 
@@ -80,6 +103,22 @@ def load():
        filledCount = int((progress / 100) * barLength)
        filled = "█" * filledCount
        empty = "░" * (barLength - filledCount)
+       print(f"\rLoading: [{filled}{empty}] {progress}%", end="", flush=True)
+       wait(uniform(0.05, 0.6))
+    print("\nLoading: Done!")
+def loadhash():
+    progress = 0
+    barLength = 20
+    filledCount = int((progress / 100) * barLength)
+    filled = "#" * barLength # makes █
+    empty = "-" * (barLength - filledCount) # makes ░
+    while progress < 100:
+       progress += randint(1, 12)
+       if progress > 100:
+          progress = 100
+       filledCount = int((progress / 100) * barLength)
+       filled = "#" * filledCount
+       empty = "-" * (barLength - filledCount)
        print(f"\rLoading: [{filled}{empty}] {progress}%", end="", flush=True)
        wait(uniform(0.05, 0.6))
     print("\nLoading: Done!")
