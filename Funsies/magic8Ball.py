@@ -86,5 +86,5 @@ def main():
       else:
           print("\nType the number for the selection.")
 
-
-main()
+if __name__ == "__main__":
+    main()

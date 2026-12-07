@@ -1,6 +1,6 @@
 from Funsies.gradeCheckStuff.gradeCheck import testGradeCheck
 from Funsies.gradeCheckStuff.gpaCheck import gpa
-from Funsies.functioning.funniFunctionsToNeverCall import error
+from Funsies.functioning.functionsToCall import error
 
 def main():
     while True:
@@ -22,5 +22,5 @@ def main():
 
 
 
-
-main()
+if __name__ == "__main__":
+    main()
