@@ -24,7 +24,7 @@ COMPANY_NAME = "Outcasts Corporation"
 # Functions for commands 
 def help():
     print("\nAvailible commands are:\n")
-    print("clear - clears terminal.")
+    print("clear/cls - clears terminal.")
     print("help - displays help menu/page.")
     print("print [INPUT] - text entered is printed in the terminal.")
     print("m8ball - a magic 8 ball function in the terminal.")
