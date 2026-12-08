@@ -20,9 +20,6 @@ def start():
 
 
 
-
-
-
 def main():
     start()
 
