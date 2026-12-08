@@ -57,6 +57,23 @@ def loadAlt(f,e):
        time.sleep(random.uniform(0.05, 0.6))
     print("\nLoading: Done!")
 
+def loadLength(f,e,ti,tii):
+    progress = 0
+    barLength = 20
+    filledCount = int((progress / 100) * barLength)
+    filled = f"{f}" * barLength # makes █
+    empty = f"{e}" * (barLength - filledCount) # makes ░
+    while progress < 100:
+       progress += random.randint(1, 12)
+       if progress > 100:
+          progress = 100
+       filledCount = int((progress / 100) * barLength)
+       filled = f"{f}" * filledCount
+       empty = f"{e}" * (barLength - filledCount)
+       print(f"\rLoading: [{filled}{empty}] {progress}%", end="", flush=True)
+       time.sleep(random.uniform(ti, tii))
+    print("\nLoading: Done!")
+
 def dotting(a,b,c):
    for times in range(random.uniform(a,b)):
        for dots in ["   ", ".  ", ".. ", "..."]:

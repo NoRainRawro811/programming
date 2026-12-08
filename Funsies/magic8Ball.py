@@ -1,3 +1,4 @@
+# FINISHED 
 import time 
 import random 
 # Dictionary with answers VVV

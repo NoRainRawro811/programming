@@ -1,3 +1,4 @@
+# UNFINISHED 
 from time import sleep as wait
 import random
 import time
