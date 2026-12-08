@@ -40,11 +40,45 @@ def load():
        time.sleep(random.uniform(0.05, 0.6))
     print("\nLoading: Done!")
 
-def dotting(a,b):
-   for times in range(random.randint(a,b)):
+def loadAlt(f,e):
+    progress = 0
+    barLength = 20
+    filledCount = int((progress / 100) * barLength)
+    filled = f"{f}" * barLength # makes █
+    empty = f"{e}" * (barLength - filledCount) # makes ░
+    while progress < 100:
+       progress += random.randint(1, 12)
+       if progress > 100:
+          progress = 100
+       filledCount = int((progress / 100) * barLength)
+       filled = f"{f}" * filledCount
+       empty = f"{e}" * (barLength - filledCount)
+       print(f"\rLoading: [{filled}{empty}] {progress}%", end="", flush=True)
+       time.sleep(random.uniform(0.05, 0.6))
+    print("\nLoading: Done!")
+
+def dotting(a,b,c):
+   for times in range(random.uniform(a,b)):
        for dots in ["   ", ".  ", ".. ", "..."]:
-           print(f"\r{ver} {sys}{dots}", end="", flush=True) # type: ignore
-   print(f"\r{ver} {sys}...Done!", end="", flush=True) # type: ignore
+           print(f"\r{c}{dots}", end="", flush=True) 
+           waiting()
+   print(f"\r{c}...Done!\n", end="", flush=True) 
+
+# Gemini fxckxss code VVV
+def decidots(a, b, c):
+  # Calculate a future timestamp using your float range
+  end_time = time.time() + random.uniform(a, b)
+
+  while time.time() < end_time:
+    for dots in ["   ", ".  ", ".. ", "..."]:
+      print(f"\r{c}{dots}", end="", flush=True)
+      waiting()
+      # Optional: stop mid-cycle as soon as the exact float time runs out
+      if time.time() >= end_time:
+        break
+
+  print(f"\r{c}...Done!\n", end="", flush=True)
+# Gemini fxckxss code ^^^
 
 
 def line():
