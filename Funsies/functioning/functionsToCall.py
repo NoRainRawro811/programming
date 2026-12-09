@@ -15,6 +15,7 @@ def human_type_print(text, delay=None):
         time.sleep(current_delay)
     print(end="", flush=True) 
 
+
 def error():
     print("If you're reading this, one of us messed something up.")
 
@@ -74,6 +75,7 @@ def loadLength(f,e,ti,tii):
        time.sleep(random.uniform(ti, tii))
     print("\nLoading: Done!")
 
+
 def dotting(a,b,c):
    for times in range(random.uniform(a,b)):
        for dots in ["   ", ".  ", ".. ", "..."]:
@@ -109,7 +111,6 @@ def boxlineb():
 # Needs TIME and RANDOM VVV
 def waiting():
    time.sleep(random.uniform(0.05, 0.6))
-
 
 def clear():
     print("\033[H\033[J", end="")
