@@ -9,8 +9,8 @@ def error():
 def task1():
     # Name: Aurora Tackett
     # Date: 
-    # Program:  
-    # Description:  
+    # Program: 
+    # Description: 
     pass
 
 
@@ -174,4 +174,5 @@ def main():
             continue
 
 
-main()
+if __name__ == "__main__":
+    main()
