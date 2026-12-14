@@ -9,7 +9,7 @@ from platform import system, version
 import getpass
 import sys
 from pathlib import Path
-import magic8Ball
+import Funsies.magic8Ball as magic8Ball
 import os
 import shutil
 from datetime import datetime
